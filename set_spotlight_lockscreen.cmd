@@ -13,4 +13,3 @@ if %errorlevel% neq 0 (
 :: Run the script with admin privileges
 cd /d "%~dp0"
 python .\spotlight_lockscreen.py
-pause

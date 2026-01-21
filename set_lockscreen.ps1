@@ -42,6 +42,10 @@ if ($isAdmin) {
         Set-ItemProperty -Path $RegPath -Name "LockScreenImagePath" -Value $ImagePath -Type String -Force
         Set-ItemProperty -Path $RegPath -Name "LockScreenImageUrl" -Value $ImagePath -Type String -Force
         Set-ItemProperty -Path $RegPath -Name "LockScreenImageStatus" -Value 1 -Type DWord -Force
+
+        # Force policy refresh so Windows picks up the change immediately
+        $null = & gpupdate /target:computer /force 2>&1
+
         Write-Host "Lock screen set successfully via PersonalizationCSP!"
         exit 0
     } catch {
